@@ -1,0 +1,33 @@
+---
+description: Obsidian second brain on kxbrain — REST/MCP connection canon
+alwaysApply: true
+---
+
+# Obsidian Second Brain — kxbrain
+
+Vault on **kxbrain**. REST exposed on Tailscale for Mac and other tailnet machines.
+
+## Connection
+
+| Interface | URL |
+|-----------|-----|
+| REST API (HTTPS) | `https://100.94.46.2:27124` |
+| REST API (HTTP) | `http://100.94.46.2:27123` |
+| MCP | `https://100.94.46.2:27124/mcp/` |
+| Hostname | `kxbrain` / `kxplorer` (Tailscale) |
+| Vault path | `~/Documents/Obsidian Vault` |
+
+**Auth:** `Authorization: Bearer $OBSIDIAN_API_KEY` from `~/.hermes/.env`
+
+**Prereq:** Obsidian running (`~/bin/obsidian-kxbrain.sh`)
+
+## Canon notes
+
+- `99_System/VAULT_ORGANIZATION.md`
+- `60-69 Projects - Builds/kxbrain Architecture - Production Guide.md`
+- `99_System/Cursor/Obsidian Integration - kxbrain Canon.md`
+
+## Deprecated
+
+- Mac `100.127.131.69:27123`
+- `127.0.0.1` only URL for cross-machine use

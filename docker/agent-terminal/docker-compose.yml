@@ -1,0 +1,16 @@
+services:
+  agent-terminal:
+    build:
+      context: .
+    image: kxbrain-agent-terminal:latest
+    container_name: kxbrain-agent-terminal
+    restart: unless-stopped
+    init: true
+    environment:
+      AGENT_WORKDIR: /workspace/kxbrain-host/kxbrain
+      TTYD_CREDENTIAL: ${TTYD_CREDENTIAL:?set TTYD_CREDENTIAL in .env}
+    ports:
+      - "7682:7682"
+    volumes:
+      - /home/kxplorer:/workspace/kxbrain-host
+      - /var/run/docker.sock:/var/run/docker.sock

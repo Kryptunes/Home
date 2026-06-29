@@ -1,0 +1,46 @@
+---
+description: kxbrain filesystem guardrails — prevent folder sprawl; align with vault JD
+alwaysApply: true
+---
+
+# kxbrain Folder Guardrails
+
+Read `ARCHITECTURE.md` in this repo before creating directories on kxbrain.
+
+## Never create
+
+- Top-level folders under `$HOME` (except documented: `Documents`, `docker`, `bin`, `backups`, `kxbrain`, `.hermes`)
+- Paths containing literal `${HOME}` — always use `$HOME` or `~` in shell, never in unquoted tool paths
+- Parallel Remotion roots — **only** `~/Documents/remotion-docker/`
+- PARA vault folders (`01_Projects/`, `02_Areas/`) — Johnny Decimal only
+- New dirs under `~/infrastructure/` — use `~/docker/<name>/`
+- Duplicate `remotion/`, `output/`, `apps/` at random locations
+
+## Remotion writes — allowed targets only
+
+```
+~/Documents/remotion-docker/output/
+~/Documents/remotion-docker/public/projects/<slug>/
+~/Documents/remotion-docker/public/assets/{images,audio,videos}/
+~/Documents/remotion-docker/src/data/projects/<slug>.json
+~/Documents/remotion-docker/incoming-ai/
+```
+
+Register new compositions in `src/Root.tsx`. Do not add orphan JSON or parallel `public/` storyboard trees.
+
+## Vault writes
+
+- REST: `https://100.94.46.2:27124` · `~/bin/obsidian-vault-put.py`
+- Route per `99_System/VAULT_ORGANIZATION.md` and vault `AGENTS.md` stale-path table
+- Session logs → `99_System/Cursor/`
+
+## Before mkdir
+
+1. Check `ARCHITECTURE.md` for canonical path
+2. Prefer existing slug folder over new top-level name
+3. Run `bash ~/kxbrain/scripts/folder-audit.sh` if unsure
+
+## Hostname / IP
+
+- `kshome` → `kxbrain` · `100.107.113.32` → `100.94.46.2`
+- Obsidian: `https://100.94.46.2:27124` (not Mac `100.127.131.69`)

@@ -18,14 +18,14 @@ while IFS= read -r -d '' d; do
   echo "     Fix: bash ~/kxbrain/scripts/clean-literal-home-dirs.sh"
 done < <(find "$HOME" -maxdepth 6 -type d -name '${HOME}' -print0 2>/dev/null)
 
-# 2) Duplicate Remotion root
-if [[ -d "$HOME/Documents/ai-api-server/remotion" ]]; then
+# 2) Duplicate Remotion root (real directory, not symlink)
+if [[ -d "$HOME/Documents/ai-api-server/remotion" && ! -L "$HOME/Documents/ai-api-server/remotion" ]]; then
   warn "Legacy duplicate Remotion stack: ~/Documents/ai-api-server/remotion/"
   echo "     Canon: ~/Documents/remotion-docker/ only"
 fi
 
 # 3) Unexpected home-root directories
-ALLOWED='^(Documents|docker|bin|backups|kxbrain|infrastructure|kxhome-dell-ubuntu|Downloads|Music|Pictures|Public|Templates|Videos|snap|\.[a-zA-Z0-9_.-]+)$'
+ALLOWED='^(Documents|docker|bin|backups|kxbrain|kxhome-dell-ubuntu|comfy|Downloads|Music|Pictures|Public|Templates|Videos|snap|\.[a-zA-Z0-9_.-]+)$'
 for entry in "$HOME"/*; do
   base=$(basename "$entry")
   if [[ ! "$base" =~ $ALLOWED ]]; then

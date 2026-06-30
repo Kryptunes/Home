@@ -31,22 +31,23 @@ $HOME/
 ├── docker/                      # Long-running compose stacks
 │   ├── hermes/
 │   ├── free-llm-gateway/
-│   ├── kryptune-french-coach/
+│   ├── kryptune-french-coach/   # source/ + data/ + docker-compose
+│   ├── web-terminal/            # nginx TLS + terminal dashboard
 │   └── litellm/
+├── comfy/                       # ComfyUI install (do not reorganize)
 ├── .hermes/                     # Hermes agent state (profiles, skills, cron) — do not reorganize
 ├── bin/                         # Host scripts (obsidian-kxbrain.sh, install, sync)
-├── infrastructure/              # LEGACY — migrate into docker/ or archive; no new projects here
 ├── kxbrain/                     # THIS REPO — architecture canon + guard scripts (git → Mac)
 ├── kxhome-dell-ubuntu/          # ARCHIVE reference from old machine — read-only
-└── backups/                     # Install/migration logs only
+└── backups/                     # Install/migration logs, installers, archives
 ```
 
 ### Dead / deprecated host paths (do not create)
 
 | Path | Use instead |
 |------|-------------|
-| `~/Documents/ai-api-server/remotion/` | `~/Documents/remotion-docker/` |
-| `~/infrastructure/*` (new work) | `~/docker/<stack>/` |
+| `~/Documents/ai-api-server/remotion/` (real dir) | `~/Documents/remotion-docker/` (symlink OK) |
+| `~/infrastructure/*` | `~/docker/<stack>/` |
 | `~/projects/`, `~/apps/` at home root | `~/Documents/` or `~/docker/` |
 | Literal `${HOME}/` directories | **Bug artifact** — run `scripts/clean-literal-home-dirs.sh` |
 | `~/kxhome-dell-ubuntu/` (writes) | Archive only |

@@ -33,6 +33,7 @@ Register new compositions in `src/Root.tsx`. Do not add orphan JSON or parallel 
 - REST: `https://100.94.46.2:27124` · `~/bin/obsidian-vault-put.py`
 - Route per `99_System/VAULT_ORGANIZATION.md` and vault `AGENTS.md` stale-path table
 - Session logs → `99_System/Cursor/`
+- KCA governance → read `99_System/Hermes/Kxbrain Control Architecture - KCA.md` before routing/memory/agent changes
 
 ## Before mkdir
 

@@ -1,0 +1,70 @@
+---
+description: Kxbrain Control Architecture (KCA) — governance for memory, routing, agents, and KB sync
+alwaysApply: true
+---
+
+# Kxbrain Control Architecture — KCA (Cursor)
+
+**KCA = Kxbrain Control Architecture.** Legacy name: **KCP** (historical logs only).
+
+Canon: `99_System/Hermes/Kxbrain Control Architecture - KCA.md`  
+Cursor copy: `99_System/Cursor/Kxbrain Control Architecture - KCA.md`  
+If copies conflict, Hermes canon wins.
+
+## When Cursor must read KCA first
+
+Before editing anything that affects KB ↔ memory ↔ agent behavior:
+
+- Hermes runtime docs
+- `AGENTS.md` / agent registry
+- skills and references
+- cron scripts and queue CLIs
+- Obsidian sync scripts
+- routing, approval, and memory compaction code
+
+## Pre-change checklist
+
+1. `99_System/Hermes/Kxbrain Control Architecture - KCA.md`
+2. `99_System/VAULT_ORGANIZATION.md`
+3. `99_System/Hermes/Obsidian-Operating-Protocol.md`
+4. `/opt/data/ROUTING.md`
+5. `/opt/data/AGENTS.md`
+
+## Source-of-truth split
+
+| Information type | Source of truth | Token rule |
+|---|---|---|
+| Identity, stable preferences, goals | Hermes `USER.md` | Compact only |
+| Stable runtime facts | Hermes `MEMORY.md` | Compact only; no incident logs |
+| Architecture, decisions, incidents | Obsidian | Link from memory if needed |
+| Procedures / repeated fixes | Skills | Load on demand |
+| Execution state | Kanban / cron DB / approval JSONL | Not chat memory |
+| Routing / approval | `ROUTING.md`, `/opt/data/approvals/*.jsonl` | Deterministic |
+
+## Memory Sync Contract
+
+Before adding to Hermes memory, all must be true:
+
+1. Helps the next 10 sessions
+2. Stable for more than a week
+3. Compact enough for prompt-token cost
+4. Not a procedure (→ skill) or log (→ Obsidian)
+
+Default: compact Hermes memory; Obsidian for long-form; skills for procedures.
+
+## Operating loop
+
+```text
+Intent → Source-of-truth lookup → Minimal context pack → Execute → Verify → Log → Compact memory only if durable
+```
+
+## Canonical artifacts
+
+| Artifact | Path |
+|---|---|
+| Routing | `/opt/data/ROUTING.md` |
+| Approval CLI | `/opt/data/bin/hermes-approval-queue` |
+| Approvals | `/opt/data/approvals/{pending,completed,audit}.jsonl` |
+| Memory skill | `skills/reference/memory-architecture/` |
+| Agent registry | `/opt/data/AGENTS.md`, `99_System/Hermes/Agents/` |
+| Session logs | `99_System/Cursor/` |

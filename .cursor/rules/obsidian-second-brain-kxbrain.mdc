@@ -23,8 +23,11 @@ Vault on **kxbrain**. REST exposed on Tailscale for Mac and other tailnet machin
 
 ## Canon notes
 
+- `99_System/Hermes/Kxbrain Control Architecture - KCA.md` (governance canon)
+- `99_System/Cursor/Kxbrain Control Architecture - KCA.md` (Cursor-facing copy)
 - `99_System/VAULT_ORGANIZATION.md`
 - `60-69 Projects - Builds/kxbrain Architecture - Production Guide.md`
+- `60-69 Projects - Builds/63 AI Video Pipeline/kxbrain Animation Pipeline - Agent Canon.md`
 - `99_System/Cursor/Obsidian Integration - kxbrain Canon.md`
 
 ## Deprecated

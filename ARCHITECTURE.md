@@ -27,6 +27,8 @@ $HOME/
 ├── Documents/
 │   ├── Obsidian Vault/          # CANON vault (JD) — sync via Obsidian Git → Mac
 │   ├── remotion-docker/         # CANON Remotion studio + renders (port 3020)
+│   ├── blender/                 # Inimi World 3D scenes (EEVEE + Mixamo)
+│   │   └── inimi-world/         # scenes, characters, renders — see ~/bin/blender-*.sh
 │   └── ai-api-server/           # Ollama WebUI stack, unified API — NOT a second Remotion root
 ├── docker/                      # Long-running compose stacks
 │   ├── hermes/
@@ -73,7 +75,7 @@ $HOME/
 
 | Vault folder | Canonical host path |
 |--------------|---------------------|
-| `63 AI Video Pipeline/` | `~/Documents/remotion-docker/` |
+| `63 AI Video Pipeline/` | `~/Documents/remotion-docker/`, `~/Documents/blender/inimi-world/` |
 | `62 n8n Workflows/` | VPS `100.91.134.38` (not local duplicate) |
 | `64 kshome Setup/` | `~/bin/`, `~/.hermes/`, this repo |
 | `67 French Language Coach/` | `~/docker/kryptune-french-coach/` |

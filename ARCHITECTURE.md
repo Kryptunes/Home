@@ -116,7 +116,7 @@ $HOME/
 
 See vault **kxbrain Architecture - Production Guide** for the full port map. Key: OmniRoute `20128`, Obsidian `27124`, WebUI `3001`, Remotion Studio `3020`, Render API `3030`, Hermes `8642`/`9120`. Do not bind Free LLM Gateway `:4000`.
 
-Hermes LLM: Vini defaults to OmniRoute `cc/claude-sonnet-5` (Claude Pro Cloud Auth / Claude Code path, not Anthropic API). Fallback is native OpenCode Go `deepseek-v4-pro`. Do not use Anthropic Console API or OmniRoute Cloud Sync. Vault SoT: `60-69 Projects - Builds/69 OmniRoute Hermes Gateway/OmniRoute Gateway - Hub.md`.
+Hermes LLM: Vini defaults to OmniRoute `claude/claude-sonnet-5` on Claude Pro OAuth (`consultant.khalid@gmail.com`, plan `claude_pro`). Fallback is native OpenCode Go `deepseek-v4-pro`. Do not use Anthropic Console API or OmniRoute Cloud Sync. Vault SoT: `60-69 Projects - Builds/69 OmniRoute Hermes Gateway/OmniRoute Gateway - Hub.md`.
 
 ---
 

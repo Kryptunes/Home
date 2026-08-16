@@ -32,8 +32,8 @@ $HOME/
 │   └── ai-api-server/           # Ollama WebUI stack, unified API — NOT a second Remotion root
 ├── docker/                      # Long-running compose stacks
 │   ├── hermes/
-│   ├── omniroute/               # OmniRoute AI gateway (dashboard+API :20128)
-│   ├── free-llm-gateway/        # Legacy Hermes alias router on :4000
+│   ├── omniroute/               # OmniRoute AI gateway (dashboard+API :20128) — live Hermes router
+│   ├── free-llm-gateway/        # STOPPED 2026-08-16; files kept as archive only
 │   ├── kryptune-french-coach/   # source/ + data/ + docker-compose
 │   ├── web-terminal/            # nginx TLS + terminal dashboard
 │   └── litellm/                 # LiteLLM compose (stopped; aliases live in free-llm-gateway)
@@ -81,7 +81,8 @@ $HOME/
 | `64 kshome Setup/` | `~/bin/`, `~/.hermes/`, this repo |
 | `67 French Language Coach/` | `~/docker/kryptune-french-coach/` |
 | `68 Deployment - VPS/` | VPS + `~/docker/hermes/` |
-| `69 LiteLLM Hermes Router/` | `~/docker/free-llm-gateway/`, `~/docker/litellm/` |
+| `69 LiteLLM Hermes Router/` | archive — superseded by OmniRoute |
+| `69 OmniRoute Hermes Gateway/` | `~/docker/omniroute/` |
 
 ---
 
@@ -113,7 +114,7 @@ $HOME/
 
 ## Services (ports)
 
-See vault **kxbrain Architecture - Production Guide** for full port map. Key: Obsidian `27124`, WebUI `3001`, Remotion Studio `3020`, Render API `3030`, Hermes `8642`/`9120`.
+See vault **kxbrain Architecture - Production Guide** for full port map. Key: OmniRoute `20128`, Obsidian `27124`, WebUI `3001`, Remotion Studio `3020`, Render API `3030`, Hermes `8642`/`9120`. Do not bind Free LLM Gateway `:4000`.
 
 ---
 

@@ -32,10 +32,11 @@ $HOME/
 │   └── ai-api-server/           # Ollama WebUI stack, unified API — NOT a second Remotion root
 ├── docker/                      # Long-running compose stacks
 │   ├── hermes/
-│   ├── free-llm-gateway/
+│   ├── omniroute/               # OmniRoute AI gateway (dashboard+API :20128)
+│   ├── free-llm-gateway/        # Legacy Hermes alias router on :4000
 │   ├── kryptune-french-coach/   # source/ + data/ + docker-compose
 │   ├── web-terminal/            # nginx TLS + terminal dashboard
-│   └── litellm/
+│   └── litellm/                 # LiteLLM compose (stopped; aliases live in free-llm-gateway)
 ├── comfy/                       # ComfyUI install (do not reorganize)
 ├── .hermes/                     # Hermes agent state (profiles, skills, cron) — do not reorganize
 ├── bin/                         # Host scripts (obsidian-kxbrain.sh, install, sync)
